@@ -37,7 +37,7 @@ Locating other devices on local network.
 - 20, 40, 80 Channels.
 - PHY Modes:	802.11 a/b/g/n/ac.
 
-<img width="664" height="197" alt="Screenshot 2026-12-26 at 6 25 28 PM" src="https://github.com/user-attachments/assets/525cc600-ce6b-460f-bda0-70949ec12bc2" />
+<img width="664" height="197" alt="Screenshot 2026-12-26 at 6 25 28 PM" src="https://github.com/user-attachments/assets/16571693-b09b-494a-beb4-44e9540e5a24" />
 
 ## Build From Source
 
