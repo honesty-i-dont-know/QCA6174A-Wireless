@@ -1,6 +1,9 @@
 # QCA6174A Wireless
 
-Experimental native Wi-Fi, Bluetooth and a menu bar companion for Intel Macs running macOS Tahoe with OpenCore. Tested on macOS build 25G450.
+> **AI Disclaimer**. This project is entirely vibecoded using OpenAI's GPT-6.3 Astra model inside a Codex.
+> Tested on my machine - Acer Aspire E5-574G.
+
+Experimental native Wi-Fi, Bluetooth and a menu bar companion for Hackintosh running macOS Tahoe with OpenCore. Tested on macOS 25.7.5 build 25G450.
 
 | Component | Version | Hardware or role |
 |---|---|---|
@@ -10,11 +13,15 @@ Experimental native Wi-Fi, Bluetooth and a menu bar companion for Intel Macs run
 
 Check both PCI IDs and the USB ID before use. Other QCA6174A variants and other macOS versions are unverified.
 
-## Hardware results
+## Hardware/Software results
 
-Wi-Fi joining, a phone hotspot, forgetting a saved network and sleep/wake worked on the reference laptop. Wi-Fi 0.1.4 fixes the TKIP group key length. On mixed WPA2 with CCMP unicast and TKIP group traffic, the Mac answered a broadcast ARP request and accepted a Windows TCP connection on port 445. Multicast reception and live group rekey still need hardware testing.
+Wi-Fi joining, a phone hotspot, forgetting a saved network and sleep/wake worked on the reference laptop. On mixed WPA2 with CCMP unicast and TKIP group traffic, the Mac answered a broadcast ARP request and accepted a Windows TCP connection on port 445.
+
+Successfully joined WPA/WPA2 Personal AES+TKIP 2,4GHz 40MHz (WiFi Router) and phone hotspot WPA2/WPA3 Personal 5GHz (Shows as WPA2 Personal 2,4GHz 20MHz) networks.
 
 Bluetooth audio and wake recovery worked with the helper running. The helper requires a logged-in session and Bluetooth permission. It cannot cover sleep before login.
+
+Location & iCloud services (iMessage, FaceTime audio & video calls, receiving 2FA login code to Apple Account) works.
 
 ## Build from source
 
@@ -35,8 +42,6 @@ The Bluetooth target downloads the [Lilu 1.7.2 DEBUG SDK](https://github.com/aci
 3. Disable competing Wi-Fi drivers for this adapter and standalone BlueToolFixup, QCARomeHCIFix, QCARomePatchRAM and QCARomeBluetoothFixup. Validate the configuration before rebooting.
 4. Keep QCASleepHelper.app outside EFI. Launch it in your user session, grant Bluetooth access and enable recovery before sleep. The default wake delay is one second. The app is ad hoc signed and unnotarized. Its login toggle requires a separately configured user LaunchAgent.
 
-## Release files and credits
-
-The binary ZIP contains the two kexts and QCASleepHelper.app. Download the separate [LICENSES.txt](LICENSES.txt) release asset for the license texts and firmware notices. Keep it with the distribution and outside EFI. The matching source ZIP also includes this file.
+## Credits
 
 Thanks to [jonasw8/Ath10kMac](https://github.com/jonasw8/Ath10kMac) and the [zjr-attention/Ath10kMac fork](https://github.com/zjr-attention/Ath10kMac). The fork informed the local Ath10k-TKIP patch for WPA2-Personal with AES-CCMP unicast and TKIP group traffic, tested on a channel 2 network. See [all upstream credits](LICENSES.md).
