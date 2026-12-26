@@ -1,7 +1,7 @@
 # QCA6174A Wireless Project
 
 > **AI Disclaimer**. This project is entirely vibecoded using OpenAI's GPT-6.3 Astra model inside a Codex.
-> Tested on my machine - Acer Aspire E5-574G.
+> Tested on Acer Aspire E5-574G.
 
 Experimental native Wi-Fi, Bluetooth drivers and a menu bar companion app for Hackintosh running macOS Tahoe with OpenCore. Tested on macOS 25.7.5 build 25G450.
 
