@@ -18,7 +18,7 @@ Experimental native Wi-Fi, Bluetooth drivers and a menu bar companion app for Ha
 
 Check both PCI IDs and the USB ID before use. Other QCA6174A variants and other macOS versions are unverified.
 
-## Hardware/Software results
+## Results
 
 Wi-Fi joining, a phone hotspot, forgetting a saved network and sleep/wake worked on the reference laptop. On mixed WPA2 with CCMP unicast and TKIP group traffic, the Mac answered a broadcast ARP request and accepted a Windows TCP connection on port 445.
 
@@ -26,9 +26,20 @@ Successfully joined WPA/WPA2 Personal AES+TKIP 2,4GHz 40MHz (WiFi Router) and ph
 
 Bluetooth audio and wake recovery worked with the helper running. The helper requires a logged-in session and Bluetooth permission. It cannot cover sleep before login.
 
-Location & iCloud services (iMessage, FaceTime audio & video calls, receiving 2FA login code to Apple Account) works.
+Location & iCloud services (iMessage, FaceTime audio & video calls, receiving 2FA login code to Apple Account, Find My) works.
 
-## Build from source
+Locating other devices on local network.
+
+## What Should Work
+
+- Open/WPA2-Personal with AES/CCMP/TKIP.
+- 2,4GHz and 5GHz bands
+- 20, 40, 80 Channels.
+- PHY Modes:	802.11 a/b/g/n/ac.
+
+<img width="664" height="197" alt="Screenshot 2026-12-26 at 6 25 28 PM" src="https://github.com/user-attachments/assets/525cc600-ce6b-460f-bda0-70949ec12bc2" />
+
+## Build From Source
 
 Use full Xcode 26 with the macOS 26 SDK, command-line tools and Python 3. The reference build used Xcode 26.6. From the project root run `make` or build **Wireless** in the Xcode project. For a different Xcode location, set `DEVELOPER_DIR` to its Contents/Developer directory first.
 
