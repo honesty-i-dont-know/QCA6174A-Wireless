@@ -1,9 +1,14 @@
-# QCA6174A Wireless
+# QCA6174A Wireless Project
 
 > **AI Disclaimer**. This project is entirely vibecoded using OpenAI's GPT-6.3 Astra model inside a Codex.
 > Tested on my machine - Acer Aspire E5-574G.
 
 Experimental native Wi-Fi, Bluetooth drivers and a menu bar companion app for Hackintosh running macOS Tahoe with OpenCore. Tested on macOS 25.7.5 build 25G450.
+
+<img width="321" height="538" alt="Screenshot 2026-12-26 at 6 17 51 PM" src="https://github.com/user-attachments/assets/ed905cdf-c87f-489c-866e-6156a7a35298" />
+
+<img width="460" height="520" alt="Screenshot 2026-12-26 at 6 15 53 PM" src="https://github.com/user-attachments/assets/c2a289a5-9201-4f75-ac8a-177823d9a75a" />
+
 
 | Component | Version | Hardware or role |
 |---|---|---|
@@ -41,6 +46,9 @@ The Bluetooth target downloads the [Lilu 1.7.2 DEBUG SDK](https://github.com/aci
 2. Copy the required kext bundles from the root of the extracted binary ZIP (or `dist/Kexts` after a local build) into `EFI/OC/Kexts`. Add matching entries to OpenCore’s **Kernel → Add**. Use `Contents/Info.plist` and the executable in each bundle’s `Contents/MacOS` directory. For Bluetooth, load Lilu 1.7.2 before QCA6174Bluetooth. Obtain the runtime Lilu kext separately.
 3. Disable competing Wi-Fi drivers for this adapter and standalone BlueToolFixup, QCARomeHCIFix, QCARomePatchRAM and QCARomeBluetoothFixup. Validate the configuration before rebooting.
 4. Keep QCASleepHelper.app outside EFI. Launch it in your user session, grant Bluetooth access and enable recovery before sleep. The default wake delay is one second. The app is ad hoc signed and unnotarized. Its login toggle requires a separately configured user LaunchAgent.
+
+<img width="460" height="399" alt="Screenshot 2026-12-26 at 6 16 02 PM" src="https://github.com/user-attachments/assets/74cb0ca1-89cb-49f3-8e82-260de4b1db6d" />
+
 
 ## Credits
 
