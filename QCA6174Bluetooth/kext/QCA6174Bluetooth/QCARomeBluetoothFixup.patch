@@ -1,0 +1,62 @@
+--- QCARomeBluetoothFixup.cpp
++++ QCARomeBluetoothFixup.cpp
+@@ -1,10 +1,8 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ // Modified 2026-12-25 from QCARomeHCIFix 0.1.1 for combined startup.
+-// QCARomeBluetoothFixup: Lilu plugin that watches the HCI traffic of the QCA6174A's
+-// Rome Bluetooth controller (0cf3:e007) on its way between macOS's Bluetooth
+-// stack and the USB bus. QCARomePatchRAM stays a plain firmware loader; this
+-// is separate so that a problem here can never stop the firmware load.
+-//
++// Unified v0.3.0. Lilu owns the only module entry point. The USB
++// personality may be recreated independently of the IOResources service.
++// HCI support for Qualcomm Rome 0cf3:e007.
+ // What it does (the decisions are in src/core/qca_hci_filter.c, host-tested):
+ //   - Rewrites Enhanced Setup/Accept Synchronous Connection (0x043D/0x043E),
+ //     which Linux marks broken on this chip, to the legacy 0x0428/0x0429,
+@@ -45,12 +43,19 @@
+ 
+ #include "qca_hci_filter.h"
+ 
+-#define LOG(fmt, ...) IOLog("QCARomeBluetoothFixup: " fmt "\n", ##__VA_ARGS__)
++#define LOG(fmt, ...) IOLog("QCA6174Bluetooth: " fmt "\n", ##__VA_ARGS__)
+ 
+ #define QCA_VENDOR_ID  0x0cf3
+ #define QCA_PRODUCT_ID 0xe007
+ 
+ void startBlueTool();
++
++// Lilu's kern_start returns KERN_SUCCESS even if shouldLoad declined.
++// Do not depend on an IOResources probe racing the first USB probe.
++bool unifiedPluginEnabled()
++{
++    return ADDPR(startSuccess);
++}
+ 
+ namespace {
+ 
+@@ -555,7 +560,7 @@
+ {
+     const bool blue = !checkKernelArgument("-btlfxoff");
+     const bool hci = !checkKernelArgument("-qcahcioff");
+-    LOG("0.2.0 experimental: BlueTool %d HCI %d", blue, hci);
++    LOG("0.3.0 experimental: BlueTool %d HCI %d", blue, hci);
+     if (blue) startBlueTool();
+     if (hci) startHCI();
+ }
+@@ -577,11 +582,11 @@
+ };
+ 
+ // The bundle id and version must match Info.plist (cross-build-hcifix.sh checks).
+-extern "C" kern_return_t QCARomeBluetoothFixup_kern_start(kmod_info_t *, void *);
+-extern "C" kern_return_t QCARomeBluetoothFixup_kern_stop(kmod_info_t *, void *);
++extern "C" kern_return_t QCA6174Bluetooth_kern_start(kmod_info_t *, void *);
++extern "C" kern_return_t QCA6174Bluetooth_kern_stop(kmod_info_t *, void *);
+ extern "C" {
+-KMOD_EXPLICIT_DECL(com.ath10k.QCA6174Bluetooth.QCARomeBluetoothFixup, "0.2.0", QCARomeBluetoothFixup_kern_start,
+-                   QCARomeBluetoothFixup_kern_stop)
++KMOD_EXPLICIT_DECL(com.ath10k.QCA6174Bluetooth, "0.3.0", QCA6174Bluetooth_kern_start,
++                   QCA6174Bluetooth_kern_stop)
+ }
+ 
+ // Used by scripts/kc-audit.py to verify the Tahoe parent layout.

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>QCA6174Bluetooth</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.ath10k.QCA6174Bluetooth</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>QCA6174Bluetooth</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.3.0</string>
+	<key>CFBundleVersion</key>
+	<string>0.3.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>QCA6174Bluetooth</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.ath10k.QCA6174Bluetooth</string>
+			<key>IOClass</key>
+			<string>QCA6174Bluetooth</string>
+			<key>IOMatchCategory</key>
+			<string>QCA6174Bluetooth</string>
+			<key>IOProviderClass</key>
+			<string>IOResources</string>
+			<key>IOResourceMatch</key>
+			<string>IOKit</string>
+		</dict>
+		<key>Qualcomm-0cf3-e007</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.ath10k.QCA6174Bluetooth</string>
+			<key>IOClass</key>
+			<string>QCARomePatchRAM</string>
+			<key>IOMatchCategory</key>
+			<string>QCARomePatchRAM</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>57351</integer>
+			<key>idVendor</key>
+			<integer>3315</integer>
+		</dict>
+	</dict>
+	<key>NSHumanReadableCopyright</key>
+	<string>Derived from QCARomeHCIFix and BlueToolFixup 2.7.2. GPL-2.0-or-later. Based on QCARomePatchRAM by duckducktw. Embeds Qualcomm Atheros firmware from linux-firmware. See LICENSES.txt in the distribution.</string>
+	<key>OSBundleCompatibleVersion</key>
+	<string>0.3.0</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>as.vit9696.Lilu</key>
+		<string>1.7.2</string>
+		<key>com.apple.iokit.IOUSBHostFamily</key>
+		<string>1.0.1</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>12.0.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>12.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>12.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>12.0</string>
+	</dict>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+</dict>
+</plist>

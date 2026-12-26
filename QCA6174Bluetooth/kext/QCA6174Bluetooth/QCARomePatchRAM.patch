@@ -1,0 +1,40 @@
+--- QCARomePatchRAM.cpp
++++ QCARomePatchRAM.cpp
+@@ -55,6 +55,8 @@
+ 
+ #define LOG(fmt, ...) IOLog("QCARomePatchRAM: " fmt "\n", ##__VA_ARGS__)
+ 
++extern bool unifiedPluginEnabled();
++
+ #define super IOService
+ OSDefineMetaClassAndStructors(QCARomePatchRAM, IOService)
+ 
+@@ -133,6 +135,8 @@
+ 
+ IOService *QCARomePatchRAM::probe(IOService *provider, SInt32 *score)
+ {
++    if (!unifiedPluginEnabled())
++        return nullptr;
+     IOUSBHostDevice *dev = OSDynamicCast(IOUSBHostDevice, provider);
+     if (!dev)
+         return nullptr;
+@@ -172,7 +176,8 @@
+         fLocation = number->unsigned32BitValue();
+     OSSafeReleaseNULL(location);
+     fReattached = qca_same_port(fLocation, __atomic_load_n(&lastReadyLocation, __ATOMIC_RELAXED));
+-    setProperty("LoaderVersion", "0.2.5");
++    setProperty("LoaderVersion", "0.3.0");
++    setProperty("UnifiedPlugin", true);
+     setProperty("AttachKind", !fLocation ? "unknown" : fReattached ? "same-port" : "first");
+     setProperty("Handoff", "idle");
+ 
+@@ -867,9 +872,3 @@
+     setProperty("Wakes", (unsigned long long)fLife.wakes, 32);
+     setProperty("LastError", qca_strerror(fLife.last_err));
+ }
+-
+-// Used by scripts/kc-audit.py to verify the Tahoe parent layout.
+-struct KcAuditParentSize { const char *name; unsigned long size; };
+-extern "C" __attribute__((used)) const KcAuditParentSize kKcAuditParentSizes[] = {
+-    {"IOService", sizeof(IOService)}, {nullptr, 0}
+-};
